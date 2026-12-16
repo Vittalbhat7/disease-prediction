@@ -1,3 +1,55 @@
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Python Cache
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+
+# Environment Variables / Secrets
 .env
+.env.*
+!.env.example
+
+# Jupyter Notebook Checkpoints
+.ipynb_checkpoints/
+
+# Testing and Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# IDE and Editor
+.vscode/
+.idea/
+
+# OS Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary Files
+*.tmp
+*.temp
+*.bak
+
+# Build and Distribution
+build/
+dist/
+*.egg-info/
+
+# Model Training Artifacts
+*.h5
+*.keras
+*.pth
+*.pt
+
+# Local Database Files
+*.db
+*.sqlite3
