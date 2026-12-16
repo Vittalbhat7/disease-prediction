@@ -126,38 +126,50 @@ The following results are from the final selected models in the respective noteb
 
 ## Weighted Model Scoring
 
-Model selection was not based on accuracy alone.
+Model selection was not based on accuracy alone. A weighted scoring approach was used to compare candidate models using multiple evaluation metrics, with different metric weights assigned according to the requirements of each disease prediction task.
 
-A weighted scoring approach was used to compare multiple evaluation metrics, with greater importance given to Recall and F1-Score for the cardiovascular disease experiment.
+### Metric Weights
 
-The cardiovascular weighted score uses the following metric weights:
+| Disease | Accuracy | Precision | Recall | F1-Score | ROC-AUC |
+|---|---:|---:|---:|---:|---:|
+| Diabetes | 25% | 15% | 30% | 20% | 10% |
+| Cardiovascular Disease | 10% | 15% | 30% | 30% | 15% |
+| Liver Disease | 10% | 15% | 30% | 30% | 15% |
 
-| Metric | Weight |
-|---|---:|
-| Accuracy | 10% |
-| Precision | 15% |
-| Recall | 30% |
-| F1-Score | 30% |
-| ROC-AUC | 15% |
+### Weighted Scoring Formulas
 
-A weighted scoring formula calculates an overall score for each candidate model by multiplying each evaluation metric by its assigned weight and adding the results.
-
-**Weighted Score Formula:**
-
+**Diabetes:**
 ```text
-Weighted Score =
-(Accuracy × 0.10) +
-(Precision × 0.15) +
-(Recall × 0.30) +
-(F1-Score × 0.30) +
-(ROC-AUC × 0.15)
+Score = (0.25 × Accuracy) +
+        (0.15 × Precision) +
+        (0.30 × Recall) +
+        (0.20 × F1-Score) +
+        (0.10 × ROC-AUC)
 ```
 
-All metric values are normalized between 0 and 1 before applying the weights.
+**Cardiovascular Disease:**
+```text
+Score = (0.10 × Accuracy) +
+        (0.15 × Precision) +
+        (0.30 × Recall) +
+        (0.30 × F1-Score) +
+        (0.15 × ROC-AUC)
+```
 
-The model with the highest weighted score is considered the best-performing candidate based on the selected evaluation priorities. Individual metrics and confusion matrices are also considered during final model selection.
+**Liver Disease:**
+```text
+Score = (0.10 × Accuracy) +
+        (0.15 × Precision) +
+        (0.30 × Recall) +
+        (0.30 × F1-Score) +
+        (0.15 × ROC-AUC)
+```
 
-This approach helps prioritize the metrics most relevant to the prediction task.
+All metric values are represented between 0 and 1 before applying the weights.
+
+The weighted score provides an overall comparison of candidate models based on the selected evaluation priorities. The model with the highest weighted score was selected as the final candidate, alongside consideration of individual evaluation metrics and confusion matrix results.
+
+This approach gives greater importance to Recall and F1-Score, helping balance the identification of positive cases with overall classification performance.
 ## Application Architecture
 
 ```text
