@@ -137,6 +137,11 @@ The cardiovascular weighted score was calculated as:
 - Recall: 30%
 - F1-Score: 30%
 - ROC-AUC: 15%
+  A weighted scoring formula is used to calculate an overall score for each candidate model by multiplying its evaluation metrics by their assigned importance weights and adding the results. The model with the highest weighted score is considered the best-performing candidate, alongside its individual metrics and confusion matrix.
+
+**Weighted Score = (Accuracy × 0.10) + (Precision × 0.15) + (Recall × 0.30) + (F1-Score × 0.30) + (ROC-AUC × 0.15)**
+
+The weights are applied to normalized metric values (0–1), and the highest score indicates the model that best matches the selected evaluation priorities.
 
 This approach helped compare models according to the requirements of the prediction task.
 
