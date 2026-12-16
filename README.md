@@ -1,92 +1,284 @@
-# HealthPredict AI – Disease Prediction System
+# HealthPredict AI – Multi-Disease Prediction System
 
-A machine learning-based disease prediction system that predicts the likelihood of different diseases using patient health-related inputs.
+**HealthPredict AI** is a machine learning-based disease prediction system that estimates the likelihood of three health conditions using patient health-related inputs.
 
-The project currently includes three disease prediction modules: **Diabetes, Heart Disease (Cardio), and Liver Disease**.
+The project combines data analysis, machine learning, model evaluation, a FastAPI backend, and cloud deployment to provide an interactive disease prediction application.
 
-## Current Status
+## Live Application
 
-| Disease | Status |
-|---|---|
-| Diabetes Prediction | Completed |
-| Heart Disease (Cardio) Prediction | Completed |
-| Liver Disease Prediction | Completed |
+- **Web Application:** [HealthPredict AI](https://main.d36aunch2lijfm.amplifyapp.com/)
+- **API Documentation:** [FastAPI Swagger UI](https://cqon6s21ga.execute-api.ap-south-1.amazonaws.com/docs)
+- **Backend API:** AWS API Gateway + AWS Lambda
+
+## Supported Disease Predictions
+
+| Disease | Selected Model | Test Accuracy |
+|---|---|---:|
+| Diabetes | Tuned Random Forest | 88.96% |
+| Cardiovascular Disease | Tuned Gradient Boosting | 73.22% |
+| Liver Disease | Tuned Gradient Boosting | 74.56% |
+
+*These are experimental test-set results from the model development notebooks, not guarantees of prediction accuracy on real-world patients.*
 
 ## Machine Learning Workflow
 
-For each disease, the following steps are performed:
+Each disease prediction module follows a structured machine learning workflow:
 
-1. **EDA:** Understand the dataset, feature distributions, correlations, and data quality.
-2. **Data Preprocessing:** Handle missing values, duplicates, invalid values, and scaling where required.
-3. **Model Training:** Train and compare five classification algorithms.
-4. **Hyperparameter Tuning:** Use `GridSearchCV` with cross-validation to find suitable hyperparameter combinations.
-5. **Model Evaluation:** Evaluate both baseline and tuned models using multiple performance metrics.
-6. **Model Selection:** Compare model performance and select the most suitable model for each disease.
-7. **Model Saving:** Save the selected trained models for backend integration.
+1. **Exploratory Data Analysis (EDA):** Study feature distributions, correlations, target distributions and dataset quality.
+2. **Data Preprocessing:** Handle missing values, duplicate records, invalid values, categorical features and numerical scaling where required.
+3. **Model Training:** Train and compare multiple classification algorithms.
+4. **Hyperparameter Tuning:** Apply GridSearchCV with cross-validation to identify suitable model parameters.
+5. **Model Evaluation:** Evaluate models using multiple classification metrics.
+6. **Weighted Model Scoring:** Compare models using a weighted combination of evaluation metrics.
+7. **Final Model Selection:** Select the most suitable model based on the evaluation results and disease-specific requirements.
+8. **Model Saving:** Save the selected trained models using Joblib for backend integration.
+
+## Datasets Used
+
+### 1. Diabetes Prediction
+
+- **Dataset:** Pima Indians Diabetes Dataset
+- **Records:** 768
+- **Features:** 8 input features
+- **Target:** Outcome
+
+Input features include:
+- Pregnancies
+- Glucose
+- Blood Pressure
+- Skin Thickness
+- Insulin
+- BMI
+- Diabetes Pedigree Function
+- Age
+
+### 2. Cardiovascular Disease Prediction
+
+- **Dataset:** Cleaned cardiovascular dataset (`cardio_cleaned.csv`)
+- **Records:** 68,751
+- **Input Features:** 11
+- **Target:** `cardio`
+
+Features include:
+- Age
+- Gender
+- Height and Weight
+- Systolic and Diastolic Blood Pressure
+- Cholesterol
+- Glucose
+- Smoking
+- Alcohol Consumption
+- Physical Activity
+
+### 3. Liver Disease Prediction
+
+- **Dataset:** Indian Liver Patient Dataset (`indian_liver_patient.csv`)
+- **Initial Records:** 583
+- **Records after duplicate removal:** 570
+- **Input Features:** 10
+- **Target:** Dataset
+
+Preprocessing included duplicate removal and median imputation for missing values in `Albumin_and_Globulin_Ratio`.
 
 ## Models Evaluated
 
-The following models are trained and compared for each disease:
+The following classification algorithms were trained and compared:
 
 - Logistic Regression
-- Decision Tree and Tuned Decision Tree
-- Random Forest and Tuned Random Forest
-- Gradient Boosting and Tuned Gradient Boosting
-- XGBoost and Tuned XGBoost
+- Decision Tree
+- Random Forest
+- Gradient Boosting
+- XGBoost
 
-GridSearchCV is used to tune the hyperparameters of the four tree-based algorithms.
+Hyperparameter tuning was performed for the tree-based models using GridSearchCV and cross-validation.
 
-## Model Evaluation Metrics
+## Final Model Performance
 
-Each model is evaluated using:
+The following results are from the final selected models in the respective notebooks.
 
-- **Accuracy:** Overall percentage of correct predictions.
-- **Precision:** How many positive predictions are correct.
-- **Recall:** How many actual positive cases are identified.
-- **F1-Score:** Balance between Precision and Recall.
-- **F2-Score:** Gives greater importance to Recall.
-- **ROC-AUC:** Measures the model's ability to distinguish between classes.
+### Diabetes – Tuned Random Forest
 
-Recall is given particular attention because false-negative predictions are important in disease prediction.
+| Metric | Result |
+|---|---:|
+| Accuracy | 88.96% |
+| Cross-validation Accuracy | 89.42% |
+
+### Cardiovascular Disease – Tuned Gradient Boosting
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 73.22% |
+| Precision | 74.87% |
+| Recall | 69.09% |
+| F1-Score | 71.86% |
+| ROC-AUC | 80.10% |
+
+### Liver Disease – Tuned Gradient Boosting
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 74.56% |
+| Precision | 74.07% |
+| Recall | 98.77% |
+| F1-Score | 84.66% |
+| F2-Score | 92.59% |
+| ROC-AUC | 80.12% |
 
 ## Weighted Model Scoring
 
-A weighted scoring approach is used to compare models based on multiple evaluation metrics rather than Accuracy alone.
+Model selection was not based on accuracy alone.
 
-The metrics are assigned importance weights according to the requirements of the disease prediction task. The weighted score supports model selection alongside individual metrics, confusion matrices, and overall model performance.
+A weighted scoring approach was used to compare multiple evaluation metrics, with greater importance given to recall and F1-score for the cardiovascular disease experiment.
+
+The cardiovascular weighted score was calculated as:
+
+- Accuracy: 10%
+- Precision: 15%
+- Recall: 30%
+- F1-Score: 30%
+- ROC-AUC: 15%
+
+This approach helped compare models according to the requirements of the prediction task.
 
 ## Application Architecture
 
 ```text
-Frontend (HTML, CSS, JavaScript)
-              ↓
-        FastAPI Backend
-              ↓
-     Selected ML Model
-              ↓
-   Prediction and Probability
-              ↓
-       Result on Frontend
+          User
+           |
+           v
+   Frontend Application
+    HTML, CSS, JavaScript
+           |
+           v
+       AWS Amplify
+      Frontend Hosting
+           |
+           v
+      API Gateway
+        HTTP API
+           |
+           v
+      AWS Lambda
+      FastAPI Backend
+           |
+           v
+     Model Loading
+           |
+     +-----+-----+
+     |     |     |
+     v     v     v
+ Diabetes Cardio Liver
+   Model  Model  Model
+     |     |     |
+     +-----+-----+
+           |
+           v
+  Prediction & Probability
+           |
+           v
+     Frontend Result
 ```
 
 ## Technologies Used
 
-**Machine Learning:** Python, Pandas, NumPy, Scikit-learn, XGBoost, Matplotlib, Seaborn
+**Programming and Data Analysis**
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
 
-**Model Development:** EDA, Classification, GridSearchCV, Cross-Validation, Hyperparameter Tuning, Weighted Model Scoring
+**Machine Learning**
+- Scikit-learn
+- XGBoost
+- Classification Algorithms
+- GridSearchCV
+- Cross-Validation
+- Hyperparameter Tuning
+- Weighted Model Scoring
 
-**Backend:** FastAPI, Python
+**Backend**
+- FastAPI
+- Pydantic
+- Joblib
+- Mangum
 
-**Frontend:** HTML, CSS, JavaScript
+**Frontend**
+- HTML
+- CSS
+- JavaScript
 
-**Deployment:** AWS Lambda and AWS Amplify (planned)
+**Cloud Deployment**
+- Docker
+- AWS Lambda
+- Amazon ECR
+- Amazon API Gateway
+- AWS Amplify
 
-## Future Work
+## API Endpoints
 
-- Complete cloud deployment.
-- Improve model evaluation and documentation.
-- Enhance frontend usability and backend reliability.
+The deployed FastAPI backend provides the following endpoints:
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Check backend health and model loading status |
+| POST | `/predict/diabetes` | Diabetes prediction |
+| POST | `/predict/cardiovascular` | Cardiovascular disease prediction |
+| POST | `/predict/liver` | Liver disease prediction |
+
+Interactive API documentation is available through Swagger UI:
+
+[Open API Documentation](https://cqon6s21ga.execute-api.ap-south-1.amazonaws.com/docs)
+
+## Project Structure
+
+```text
+HealthPredict-AI/
+│
+├── frontend/
+│   ├── index.html
+│   ├── diabetes.html
+│   ├── cardiovascular.html
+│   ├── liver.html
+│   └── assets/
+│       ├── css/
+│       └── js/
+│
+├── backend/
+│   ├── app.py
+│   ├── requirements.txt
+│   ├── Dockerfile
+│   ├── .dockerignore
+│   └── models/
+│       ├── diabetes_model_version1.pkl
+│       ├── cardio_model_version1.pkl
+│       └── liver_disease_model_version1.pkl
+│
+├── notebook/
+│   ├── EDA-diabetes.ipynb
+│   ├── Logistic Regression-diabetes.ipynb
+│   ├── decision tree-diabetes.ipynb
+│   ├── random forest -diabetes.ipynb
+│   ├── gradient boosting-diabetes.ipynb
+│   ├── XGBoosting-diabetes.ipynb
+│   ├── Cardio_Disease_Model_Training.ipynb
+│   └── Liver_Disease_notebook.ipynb
+│
+└── README.md
+```
+
+*The structure above is a representative project layout.*
+
+## Future Improvements
+
+- Improve model generalization using additional and diverse datasets.
+- Perform further model validation and threshold optimization.
+- Improve prediction explainability.
+- Enhance frontend usability and accessibility.
+- Expand documentation and testing.
 
 ## Disclaimer
 
-This project is developed for educational and demonstration purposes only. Predictions are not medical diagnoses and should not replace professional medical advice.
+HealthPredict AI is an educational and demonstration project developed for machine learning and software engineering purposes.
+
+Predictions are based on trained machine learning models and are not medical diagnoses. The application must not be used as a substitute for professional medical advice, diagnosis or treatment.
