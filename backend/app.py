@@ -34,17 +34,18 @@ app.add_middleware(
 # =========================================================
 
 BASE_DIR = Path(__file__).resolve().parent
+MODEL_DIR = BASE_DIR / "models"
 
 diabetes_model = joblib.load(
-    BASE_DIR / "diabetes_model.pkl"
+    MODEL_DIR / "diabetes_model_version1.pkl"
 )
 
 cardiovascular_model = joblib.load(
-    BASE_DIR / "cardiovascular_final_pipeline.pkl"
+    MODEL_DIR / "cardio_model_version1.pkl"
 )
 
 liver_model = joblib.load(
-    BASE_DIR / "liver_disease_gb_tuned.pkl"
+    MODEL_DIR / "liver_disease_model_version1.pkl"
 )
 
 
@@ -251,9 +252,9 @@ def predict_liver(data: LiverInput):
 
     prediction = int(liver_model.predict(input_data)[0])
 
-    # Common Indian Liver Patient Dataset encoding:
-    # 1 = liver disease, 2 = no liver disease.
-    # Verify this matches your training target.
+    # Version 1 training target mapping:
+    # Original 1 = disease, original 2 = no disease
+    # Mapped 1 = disease, 0 = no disease.
     disease_class = 1
 
     probability = get_probability(
