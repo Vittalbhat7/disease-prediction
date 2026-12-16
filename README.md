@@ -128,23 +128,36 @@ The following results are from the final selected models in the respective noteb
 
 Model selection was not based on accuracy alone.
 
-A weighted scoring approach was used to compare multiple evaluation metrics, with greater importance given to recall and F1-score for the cardiovascular disease experiment.
+A weighted scoring approach was used to compare multiple evaluation metrics, with greater importance given to Recall and F1-Score for the cardiovascular disease experiment.
 
-The cardiovascular weighted score was calculated as:
+The cardiovascular weighted score uses the following metric weights:
 
-- Accuracy: 10%
-- Precision: 15%
-- Recall: 30%
-- F1-Score: 30%
-- ROC-AUC: 15%
-  A weighted scoring formula is used to calculate an overall score for each candidate model by multiplying its evaluation metrics by their assigned importance weights and adding the results. The model with the highest weighted score is considered the best-performing candidate, alongside its individual metrics and confusion matrix.
+| Metric | Weight |
+|---|---:|
+| Accuracy | 10% |
+| Precision | 15% |
+| Recall | 30% |
+| F1-Score | 30% |
+| ROC-AUC | 15% |
 
-**Weighted Score = (Accuracy × 0.10) + (Precision × 0.15) + (Recall × 0.30) + (F1-Score × 0.30) + (ROC-AUC × 0.15)**
+A weighted scoring formula calculates an overall score for each candidate model by multiplying each evaluation metric by its assigned weight and adding the results.
 
-The weights are applied to normalized metric values (0–1), and the highest score indicates the model that best matches the selected evaluation priorities.
+**Weighted Score Formula:**
 
-This approach helped compare models according to the requirements of the prediction task.
+```text
+Weighted Score =
+(Accuracy × 0.10) +
+(Precision × 0.15) +
+(Recall × 0.30) +
+(F1-Score × 0.30) +
+(ROC-AUC × 0.15)
+```
 
+All metric values are normalized between 0 and 1 before applying the weights.
+
+The model with the highest weighted score is considered the best-performing candidate based on the selected evaluation priorities. Individual metrics and confusion matrices are also considered during final model selection.
+
+This approach helps prioritize the metrics most relevant to the prediction task.
 ## Application Architecture
 
 ```text
